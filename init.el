@@ -603,7 +603,11 @@ produce code that uses these same face definitions."
 ;; Python
 (use-package pyvenv
   :config
-  (setenv "WORKON_HOME" "~/miniconda3/envs")
+  (cond
+   ((file-directory-p "~/miniconda3/envs")
+    (setenv "WORKON_HOME" "~/miniconda3/envs"))
+   ((file-directory-p "~/.conda/envs")
+    (setenv "WORKON_HOME" "~/.conda/envs")))
   (pyvenv-mode t))
 (defun hook-py ()
   (setq indent-tabs-mode nil)
